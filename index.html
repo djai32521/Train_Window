@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>창밖은 어디쯤 — 기차 창밖만 보고 지도에서 내 자리를 찾는 추리 퍼즐</title>
+<meta name="description" content="깜빡 졸다 깬 기차 안, 안내 방송은 고장입니다. 창밖의 바다와 등대, 풍차와 굴을 보고 지도에서 지금 자리를 찾아 내리는 무료 웹 퍼즐입니다. 풍경은 지도에서 바로 계산해 그립니다. 설치와 API 키 없이 PC와 휴대폰에서 됩니다.">
+<link rel="canonical" href="https://djai32521.github.io/Train_Window/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="창밖은 어디쯤">
+<meta property="og:description" content="창밖만 보고 지도에서 지금 자리를 찾아 내리는 무료 기차 추리 퍼즐.">
+<meta property="og:url" content="https://djai32521.github.io/Train_Window/">
+<meta property="og:image" content="https://djai32521.github.io/Train_Window/og.png">
+<meta name="theme-color" content="#5a3a2a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%235a3a2a'/><rect x='4' y='5' width='24' height='19' rx='4' fill='%23f7b57c'/><path d='M4 18l7-7 5 5 4-3 8 6v1a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z' fill='%23406f63'/><circle cx='22' cy='10' r='2.6' fill='%23fff3cf'/></svg>">
+<link rel="stylesheet" href="font/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="cover">
+<main id="stage">
+  <header id="top"><button id="bHome" class="ghost"></button><nav><button id="bBook" class="ghost" data-i="book"></button><button id="bFree" class="ghost" data-i="free"></button><button id="bOpt" class="ghost" data-i="opts"></button></nav></header>
+  <section id="pane"><canvas id="cv" role="img"></canvas><canvas id="fx"></canvas><div id="glass" aria-hidden="true"></div><div id="shots" role="group" hidden></div>
+    <div id="cover"><h1 class="sr" data-i="name"></h1><p class="sub" data-i="sub"></p><div class="row"><button id="bGo" class="main"></button><button id="bBook0" data-i="book"></button><button id="bFree0" data-i="free"></button><button id="bOpt0" data-i="opts"></button></div></div>
+    <canvas id="frame" aria-hidden="true"></canvas></section>
+  <div id="sill"><button id="bPlay"></button><input id="scrub" type="range" min="0" max="1000" value="0"><div id="spd" role="group"></div><button id="bSeat"></button></div>
+  <section id="tray">
+    <div id="card"><div id="stub"><h2 id="tTitle"></h2><p id="tGoal"></p></div><div id="freeBox" hidden><label><span data-i="hour"></span><output id="fHourO"></output><input id="fHour" type="range" min="0" max="23.75" step="0.25"></label><div id="fWx" role="group"></div><button id="bCard" class="main" data-i="card"></button></div><div id="watchBox" hidden><canvas id="dial" width="220" height="220"></canvas><div><output id="dOut"></output><div class="row"><button id="dMinus" aria-label="-10">−10</button><button id="dPlus" aria-label="+10">+10</button></div></div></div><p id="say" role="status" aria-live="polite"></p>
+      <div id="acts"><button id="bHint" data-i="hint"></button><button id="bFlip" data-i="flip" hidden></button><button id="bS0" data-i="step0" hidden></button><button id="bS1" data-i="step1" hidden></button><button id="bTool" hidden></button><button id="bWipe" data-i="wipe" hidden></button><button id="bUndo" data-i="undo" hidden></button><button id="bOk" class="main" hidden></button><button id="bCord" class="main" data-i="cord" hidden></button><button id="bNext" class="main" hidden></button></div></div>
+    <div id="lap"><div id="mapBox" tabindex="0" role="application"><canvas id="mv"></canvas></div><button id="bMap"></button></div>
+  </section>
+  <p class="origin" id="org0"><span data-i="origin"></span> <a href="https://aistudio.google.com/apps/bundled/window_seat?showPreview=true&amp;showAssistant=true&amp;fullscreenApplet=minimal" target="_blank" rel="noopener">Window Seat</a> <span data-i="origin2"></span></p>
+  <p id="load" data-i="load"></p>
+</main>
+<section class="how"><div><h2 data-i="howT"></h2><ol><li data-i="how1"></li><li data-i="how2"></li><li data-i="how3"></li></ol></div><div><h2 data-i="whyT"></h2><p data-i="why"></p></div><div><h2 data-i="keysT"></h2><p data-i="keysD"></p></div></section>
+<aside id="ad-slot" hidden></aside>
+<footer><p class="origin"><span data-i="origin"></span> <a href="https://aistudio.google.com/apps/bundled/window_seat?showPreview=true&amp;showAssistant=true&amp;fullscreenApplet=minimal" target="_blank" rel="noopener">Window Seat</a> <span data-i="origin2"></span></p><span data-i="foot"></span> <a href="https://github.com/djai32521/Train_Window" target="_blank" rel="noopener">GitHub</a>
+</footer>
+<dialog id="dBook"><h2 data-i="bookT"></h2><p id="bookD" data-i="bookD"></p><div id="bookL"></div><form method="dialog" class="row"><button id="bSaveBook" type="button" data-i="saveBook"></button><button class="main" data-i="close"></button></form></dialog>
+<dialog id="dCard"><h2 data-i="cardT"></h2><p data-i="cardD"></p><canvas id="cc" width="1200" height="800"></canvas><textarea id="cText" rows="3" maxlength="200"></textarea><p id="cMsg" role="status"></p><div class="row"><button id="cEx" type="button" data-i="cardEx"></button><button id="cAi" type="button" data-i="cardAi"></button><button id="cSave" type="button" data-i="saveCard"></button></div><form method="dialog" class="row"><button class="main" data-i="close"></button></form></dialog>
+<dialog id="dOpt"><h2 data-i="opts"></h2><label class="in"><span data-i="vol"></span><input id="oVol" type="range" min="0" max="1" step="0.05"></label><div class="row"><button id="oSnd"></button><button id="oCalm"></button><button id="oLang" data-i="lang"></button><button id="oReset" data-i="reset"></button></div><h3 data-i="key"></h3><p data-i="keyD"></p><label class="in"><span>API Key</span><input id="oKey" type="password" autocomplete="off"></label><label class="in"><span data-i="model"></span><select id="oSel"><option value="gemini-4-neon" data-i="mNeon"></option><option value="gemini-4-carbon" data-i="mCarbon"></option><option value="gemini-helium" data-i="mHelium"></option><option value="custom" data-i="mCustom"></option></select></label><input id="oMod" placeholder="gemini-…" aria-label="model" hidden><p id="oMsg" role="status"></p><form method="dialog" class="row"><button id="oSave" type="button" data-i="saveK"></button><button class="main" data-i="close"></button></form></dialog>
+<dialog id="dReset"><h2 data-i="resetQ"></h2><form method="dialog" class="row"><button value="yes" data-i="yesB"></button><button value="no" class="main" data-i="close"></button></form></dialog>
+<noscript>이 놀이는 자바스크립트가 필요합니다. JavaScript is required.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
